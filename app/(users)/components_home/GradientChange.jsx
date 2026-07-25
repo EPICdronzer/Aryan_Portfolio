@@ -285,13 +285,13 @@ export default function GradientChange() {
   // Auto-play interval for 8 steps showcase
   useEffect(() => {
     let interval;
-    if (isAutoPlaying) {
+    if (isAutoPlaying && !isFullscreenModalOpen) {
       interval = setInterval(() => {
         setActiveStepIndex((prev) => (prev + 1) % STEPS.length);
       }, 4000);
     }
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, isFullscreenModalOpen]);
 
   return (
     <section
@@ -359,8 +359,8 @@ export default function GradientChange() {
               alt="Before Transformation"
               className="w-full h-full object-cover block pointer-events-none select-none"
             />
-            {/* BEFORE BADGE */}
-            <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 pointer-events-none">
+            {/* BEFORE BADGE — hidden on mobile */}
+            <div className="hidden sm:block absolute top-4 right-4 sm:top-5 sm:right-5 z-10 pointer-events-none">
               <span className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-black/80 backdrop-blur-md text-white font-black text-[10px] sm:text-xs tracking-widest border border-white/20 shadow-lg">
                 BEFORE
               </span>
@@ -377,8 +377,8 @@ export default function GradientChange() {
               alt="After Transformation"
               className="w-full h-full object-cover block pointer-events-none select-none"
             />
-            {/* AFTER BADGE */}
-            <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 pointer-events-none">
+            {/* AFTER BADGE — hidden on mobile */}
+            <div className="hidden sm:block absolute top-4 left-4 sm:top-5 sm:left-5 z-10 pointer-events-none">
               <span className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#0070f3] backdrop-blur-md text-white font-black text-[10px] sm:text-xs tracking-widest shadow-[0_0_20px_rgba(0,112,243,0.8)] border border-blue-300/40">
                 AFTER
               </span>
@@ -408,11 +408,11 @@ export default function GradientChange() {
             </div>
           </div>
 
-          {/* RATIO INDICATOR AT BOTTOM */}
-          <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 bg-black/80 backdrop-blur-md border border-white/10 px-3.5 py-1 rounded-full text-[11px] font-mono text-gray-300 pointer-events-none z-10 flex items-center gap-2">
-            <span className="text-cyan-400 font-bold">{Math.round(sliderPosition)}% AFTER</span>
-            <span className="text-gray-500">|</span>
-            <span className="text-gray-300 font-bold">{Math.round(100 - sliderPosition)}% BEFORE</span>
+          {/* RATIO INDICATOR AT BOTTOM (STYLING MATCHES USER SCREENSHOT) */}
+          <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 bg-black/90 backdrop-blur-xl border border-white/15 px-4 py-1.5 rounded-full text-xs font-mono pointer-events-none z-30 flex items-center gap-2.5 shadow-2xl">
+            <span className="text-[#00d8f6] font-extrabold tracking-wider">{Math.round(sliderPosition)}% AFTER</span>
+            <span className="text-gray-500 font-light">|</span>
+            <span className="text-white font-extrabold tracking-wider">{Math.round(100 - sliderPosition)}% BEFORE</span>
           </div>
         </div>
       </div>
@@ -497,7 +497,10 @@ export default function GradientChange() {
 
               {/* FULLSCREEN ZOOM BUTTON */}
               <button
-                onClick={() => setIsFullscreenModalOpen(true)}
+                onClick={() => {
+                  setIsFullscreenModalOpen(true);
+                  setIsAutoPlaying(false);
+                }}
                 className="absolute bottom-4 right-4 z-10 p-2.5 rounded-full bg-black/70 text-white border border-white/20 opacity-80 hover:opacity-100 hover:bg-blue-600 transition-all"
                 title="View Fullscreen Image"
               >
@@ -654,7 +657,7 @@ export default function GradientChange() {
                 ✕
               </button>
             </div>
-            <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-4 rounded-xl text-center border border-white/10">
+            <div className="hidden sm:block absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md p-4 rounded-xl text-center border border-white/10">
               <span className="text-blue-400 text-xs font-bold uppercase tracking-widest">{activeStep.tag}</span>
               <h4 className="text-lg font-bold text-white mt-1">{activeStep.title}</h4>
             </div>
