@@ -34,7 +34,7 @@ const SLIDER_PRESETS = [
   }
 ];
 
-// 8 Steps Data for Step-by-Step Gradient Showcase
+// 7 Steps Data for Step-by-Step Gradient Showcase
 const STEPS = [
   {
     step: 1,
@@ -42,7 +42,7 @@ const STEPS = [
     title: 'Raw Source',
     subtitle: 'Unprocessed original frame straight out of camera — no adjustments, flat log profile, full exposure and color data intact.',
     image: '/gradient_change/gc_step1.png',
-    tag: 'STEP 01 OF 08',
+    tag: 'STEP 01 OF 07',
     phase: 'RAW INPUT',
     details: [
       'Unprocessed Camera Original',
@@ -57,7 +57,7 @@ const STEPS = [
     title: 'White Balance & Color Temperature',
     subtitle: 'Color temperature corrected — skin tones neutralized, color cast removed, and ambient warmth balanced for natural accuracy.',
     image: '/gradient_change/gc_step2.png',
-    tag: 'STEP 02 OF 08',
+    tag: 'STEP 02 OF 07',
     phase: 'WHITE BALANCE',
     details: [
       'Kelvin Temperature Shift',
@@ -72,7 +72,7 @@ const STEPS = [
     title: 'Exposure & Luminance Control',
     subtitle: 'Fine-tuning brightness, shadow recovery, and highlight roll-off to achieve a cinematic dynamic range across the tonal spectrum.',
     image: '/gradient_change/gc_step3.png',
-    tag: 'STEP 03 OF 08',
+    tag: 'STEP 03 OF 07',
     phase: 'EXPOSURE',
     details: [
       'Master Exposure Lift (+0.6 EV)',
@@ -87,7 +87,7 @@ const STEPS = [
     title: 'Secondary Color Adjustments',
     subtitle: 'Isolating and targeting specific color ranges — background teal-blue push, skin hue protection, and selective object grading.',
     image: '/gradient_change/gc_step4.png',
-    tag: 'STEP 04 OF 08',
+    tag: 'STEP 04 OF 07',
     phase: 'SECONDARIES',
     details: [
       'Selective Hue / Sat Isolation',
@@ -102,7 +102,7 @@ const STEPS = [
     title: 'Saturation & Vibrance Tuning',
     subtitle: 'Boosting global vibrancy and selectively amplifying individual color channels to achieve rich, intentional tonal palette depth.',
     image: '/gradient_change/gc_step5.png',
-    tag: 'STEP 05 OF 08',
+    tag: 'STEP 05 OF 07',
     phase: 'SATURATION',
     details: [
       'Global Saturation Boost (+18)',
@@ -117,7 +117,7 @@ const STEPS = [
     title: 'Contrast & Tonal Depth',
     subtitle: 'Deepening midtone contrast with cinematic S-curve punch, adding shadow density and highlight separation for dramatic depth.',
     image: '/gradient_change/gc_step6.png',
-    tag: 'STEP 06 OF 08',
+    tag: 'STEP 06 OF 07',
     phase: 'CONTRAST',
     details: [
       'S-Curve Contrast Deepening',
@@ -129,31 +129,16 @@ const STEPS = [
   {
     step: 7,
     number: '07',
-    title: 'Sharpness & Edge Definition',
-    subtitle: 'Precision luma sharpening pass — bringing out edge clarity, skin texture detail and micro-contrast for cinema-ready HD output.',
-    image: '/gradient_change/gc_step7.png',
-    tag: 'STEP 07 OF 08',
-    phase: 'SHARPNESS',
-    details: [
-      'Luma Sharpening Pass (Fine)',
-      'Edge Definition Enhancement',
-      'Skin Texture Detail Recovery',
-      'Micro-Contrast Emphasis'
-    ]
-  },
-  {
-    step: 8,
-    number: '08',
-    title: 'Cinema Master',
-    subtitle: 'The fully graded and finished result — all six grading stages combined into the final cinema-quality master deliverable.',
+    title: 'Sharpness & Cinema Master',
+    subtitle: 'Precision luma sharpening pass and final master polish — bringing out edge clarity, skin texture detail, micro-contrast and 4K cinema output.',
     image: '/gradient_change/slider_after.png',
-    tag: 'STEP 08 OF 08',
-    phase: 'FINAL OUTPUT',
+    tag: 'STEP 07 OF 07',
+    phase: 'FINAL MASTER',
     details: [
-      'All Grade Stages Combined',
+      'Luma Sharpening & Edge Definition',
+      'Skin Texture Detail Recovery',
       'DCI-P3 Cinema Color Space',
-      'Cinema 4K Master Deliverable',
-      '100% Graded & Finished'
+      '100% Graded & Finished Master'
     ]
   }
 ];
@@ -173,7 +158,8 @@ export default function GradientChange() {
   const [isFullscreenModalOpen, setIsFullscreenModalOpen] = useState(false);
   const [showMobileDetails, setShowMobileDetails] = useState(false);
 
-  const activeStep = STEPS[activeStepIndex];
+  const safeIndex = activeStepIndex < STEPS.length ? activeStepIndex : 0;
+  const activeStep = STEPS[safeIndex] || STEPS[0];
 
   // GSAP Animations
   useEffect(() => {
@@ -213,7 +199,7 @@ export default function GradientChange() {
         },
       });
 
-      // Reveal 6-Step Section
+      // Reveal 7-Step Section
       gsap.fromTo('.gc-steps-container', {
         opacity: 0,
         y: 40,
@@ -282,7 +268,7 @@ export default function GradientChange() {
     }
   };
 
-  // Auto-play interval for 8 steps showcase
+  // Auto-play interval for 7 steps showcase
   useEffect(() => {
     let interval;
     if (isAutoPlaying && !isFullscreenModalOpen) {
@@ -408,7 +394,7 @@ export default function GradientChange() {
             </div>
           </div>
 
-          {/* RATIO INDICATOR AT BOTTOM (STYLING MATCHES USER SCREENSHOT) */}
+          {/* RATIO INDICATOR AT BOTTOM */}
           <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 bg-black/90 backdrop-blur-xl border border-white/15 px-4 py-1.5 rounded-full text-xs font-mono pointer-events-none z-30 flex items-center gap-2.5 shadow-2xl">
             <span className="text-[#00d8f6] font-extrabold tracking-wider">{Math.round(sliderPosition)}% AFTER</span>
             <span className="text-gray-500 font-light">|</span>
@@ -418,7 +404,7 @@ export default function GradientChange() {
       </div>
 
       {/* ======================================================== */}
-      {/* SUB-SECTION 2: 6-STEP GRADIENT CHANGE SHOWCASE          */}
+      {/* SUB-SECTION 2: 7-STEP GRADIENT CHANGE SHOWCASE          */}
       {/* ======================================================== */}
       <div className="gc-steps-container">
         {/* CENTER ALIGNED SUB-SECTION 02 HEADER */}
@@ -427,7 +413,7 @@ export default function GradientChange() {
             ✦ SUB-SECTION 02
           </span>
           <h3 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-            6-Step Image Transformation Breakdown
+            7-Step Image Transformation Breakdown
           </h3>
           <p className="text-xs sm:text-base text-gray-400 max-w-xl mx-auto px-2">
             Watch the step-by-step gradient evolution in real time or navigate using the controls.
@@ -454,18 +440,18 @@ export default function GradientChange() {
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
             <span className="text-xs font-extrabold text-white tracking-wider">
-              STEP {activeStep.number} OF 08
+              STEP {activeStep.number} OF 07
             </span>
           </div>
 
-          {/* 8 Interactive Glowing Dots */}
+          {/* 7 Interactive Glowing Dots */}
           <div className="flex items-center gap-1.5">
             {STEPS.map((_, i) => (
               <button
                 key={i}
                 onClick={() => { setActiveStepIndex(i); setIsAutoPlaying(false); }}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  activeStepIndex === i
+                  safeIndex === i
                     ? 'w-6 bg-cyan-400 shadow-[0_0_10px_#00f0ff]'
                     : 'w-2 bg-white/20 hover:bg-white/40'
                 }`}
@@ -473,6 +459,49 @@ export default function GradientChange() {
               />
             ))}
           </div>
+        </div>
+
+        {/* DESKTOP VIEW STEP SELECTOR GRID (POSITIONED ABOVE CONTENT SHOWCASE BOX) */}
+        <div className="hidden md:grid grid-cols-7 gap-2 mb-6">
+          {STEPS.map((item, idx) => {
+            const isActive = safeIndex === idx;
+            return (
+              <button
+                key={item.step}
+                onClick={() => {
+                  setActiveStepIndex(idx);
+                  setIsAutoPlaying(false);
+                }}
+                className={`relative p-3 rounded-2xl text-left transition-all duration-300 flex flex-col justify-between border ${
+                  isActive
+                    ? 'bg-blue-600/15 border-blue-500 text-white shadow-[0_0_25px_rgba(0,102,255,0.25)] scale-[1.02]'
+                    : 'bg-white/5 border-white/10 text-gray-400 hover:border-white/25 hover:bg-white/10 hover:text-gray-200'
+                }`}
+              >
+                {/* Active Indicator Top Bar */}
+                {isActive && (
+                  <div className="absolute top-0 left-3 right-3 h-[2px] bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full shadow-[0_0_8px_#0070f3]" />
+                )}
+
+                <div className="flex items-center justify-between mb-2">
+                  <span className={`text-xs font-black px-2 py-0.5 rounded-md ${
+                    isActive ? 'bg-blue-500 text-white' : 'bg-white/10 text-gray-400'
+                  }`}>
+                    {item.number}
+                  </span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                  )}
+                </div>
+
+                <p className={`text-[11px] font-semibold line-clamp-2 leading-snug ${
+                  isActive ? 'text-white' : 'text-gray-300'
+                }`}>
+                  {item.title}
+                </p>
+              </button>
+            );
+          })}
         </div>
 
         {/* MAIN DISPLAY AREA: STEP IMAGE & STEP TITLE DETAILS */}
@@ -492,8 +521,6 @@ export default function GradientChange() {
                   style={{ transform: 'scale(1)', transition: 'opacity 100ms ease' }}
                 />
               ))}
-
-
 
               {/* FULLSCREEN ZOOM BUTTON */}
               <button
@@ -521,7 +548,7 @@ export default function GradientChange() {
                 <div className="h-[2px] flex-1 bg-gradient-to-r from-blue-500/40 to-transparent" />
               </div>
 
-              {/* STEP TITLE (CLEARLY DISPLAYED AS REQUESTED) */}
+              {/* STEP TITLE */}
               <h4 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                 {activeStep.title}
               </h4>
@@ -532,7 +559,7 @@ export default function GradientChange() {
 
               {/* CHECKLIST DETAILS - COLLAPSIBLE ON MOBILE MODE */}
               <div className="pt-2 space-y-2.5">
-                {/* READ MORE TOGGLE BUTTON FOR MOBILE ONLY (ALIGNED LEFT, NO GREY BOX, NO ARROWS) */}
+                {/* READ MORE TOGGLE BUTTON FOR MOBILE ONLY */}
                 <div className="lg:hidden flex justify-start pt-1">
                   <button
                     onClick={() => setShowMobileDetails(!showMobileDetails)}
@@ -542,7 +569,7 @@ export default function GradientChange() {
                   </button>
                 </div>
 
-                {/* PARAMETERS LIST: ALWAYS VISIBLE ON DESKTOP (lg:block), TOGGLED ON MOBILE MODE */}
+                {/* PARAMETERS LIST */}
                 <div className={`${showMobileDetails ? 'block animate-fade-in' : 'hidden lg:block'} space-y-2 pt-1`}>
                   <h5 className="hidden lg:block text-xs font-bold uppercase tracking-wider text-gray-400">
                     Key Transformation Parameters:
@@ -591,49 +618,6 @@ export default function GradientChange() {
               </button>
             </div>
           </div>
-        </div>
-
-        {/* DESKTOP VIEW STEP SELECTOR GRID (PLACED BELOW CONTENT SHOWCASE BOX) */}
-        <div className="hidden md:grid grid-cols-4 md:grid-cols-8 gap-2 mt-8">
-          {STEPS.map((item, idx) => {
-            const isActive = activeStepIndex === idx;
-            return (
-              <button
-                key={item.step}
-                onClick={() => {
-                  setActiveStepIndex(idx);
-                  setIsAutoPlaying(false);
-                }}
-                className={`relative p-3.5 rounded-2xl text-left transition-all duration-300 flex flex-col justify-between border ${
-                  isActive
-                    ? 'bg-blue-600/15 border-blue-500 text-white shadow-[0_0_25px_rgba(0,102,255,0.25)] scale-[1.02]'
-                    : 'bg-white/5 border-white/10 text-gray-400 hover:border-white/25 hover:bg-white/10 hover:text-gray-200'
-                }`}
-              >
-                {/* Active Indicator Top Bar */}
-                {isActive && (
-                  <div className="absolute top-0 left-3 right-3 h-[2px] bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full shadow-[0_0_8px_#0070f3]" />
-                )}
-
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-xs font-black px-2 py-0.5 rounded-md ${
-                    isActive ? 'bg-blue-500 text-white' : 'bg-white/10 text-gray-400'
-                  }`}>
-                    {item.number}
-                  </span>
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                  )}
-                </div>
-
-                <p className={`text-xs font-semibold line-clamp-2 leading-snug ${
-                  isActive ? 'text-white' : 'text-gray-300'
-                }`}>
-                  {item.title}
-                </p>
-              </button>
-            );
-          })}
         </div>
       </div>
 

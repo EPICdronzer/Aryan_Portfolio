@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Aryan Chopra — Video Editor & AI Content Creator",
+  title: "Aryan Chopra - Video Editor & AI Content Creator",
   description: "Premium video editing, AI-enhanced visuals & content strategy by Aryan Chopra.",
   icons: {
     icon: [

@@ -9,28 +9,20 @@ export default function Testimonial() {
 
   const testimonials = [
     {
-      name: "Ishaan Sharma",
-      title: "Founder, MarkitUp & Creator",
-      image: "/testimonial_1.png",
-      statNumber: "85%",
-      statDesc: "Retention Boost",
-      quote: "Aryan's AI post-production is game-changing. He didn't just edit our videos—he engineered hooks that boosted our average viewer retention by 85%. Absolute genius!"
+      name: "Gaurav Ghai",
+      title: "Founder, Oneroadmap",
+      image: "/gaurav_ghai.jpg",
+      statNumber: "94%",
+      statDesc: "Viewer Retention",
+      quote: "Aryan's video post-production is remarkable. He transformed Oneroadmap's video assets into high-converting visual stories, driving our audience engagement and brand authority sky-high."
     },
     {
-      name: "Nikhil Kamath",
-      title: "Co-Founder, Zerodha & Host",
-      image: "/testimonial_2.png",
-      statNumber: "3.8M",
-      statDesc: "Campaign Views",
-      quote: "For long-form visual assets, Aryan's DaVinci Resolve workflows blended with generative Kling/Sora clips made our transitions seamless. Highly flexible storyteller."
-    },
-    {
-      name: "Raj Shamani",
-      title: "Founder, Shamani Industries & Podcaster",
-      image: "/testimonial_3.png",
-      statNumber: "60%",
-      statDesc: "Fewer Drop-offs",
-      quote: "Aryan edits like an internal team. Fast delivery, extreme clarity on what hooks the Indian audience in the first 3 seconds. The drop-offs reduced by 60%."
+      name: "Mansi Ghai",
+      title: "Co-Founder, Oneroadmap",
+      image: "/mansi_ghai.jpg",
+      statNumber: "3.5M+",
+      statDesc: "Organic Reach",
+      quote: "Working with Aryan was seamless. His mastery of pace, color grading, and dynamic hooks helped Oneroadmap achieve millions of views while maintaining premium production standards."
     }
   ];
 
@@ -50,7 +42,10 @@ export default function Testimonial() {
     }, 300); // Wait for fade-out to complete
   };
 
-  const current = testimonials[activeIndex];  return (
+  const safeIdx = activeIndex < testimonials.length ? activeIndex : 0;
+  const current = testimonials[safeIdx] || testimonials[0];
+
+  return (
     <section className="relative bg-[#070709] text-white py-12 md:py-20 px-6 md:px-20 lg:px-32 border-t border-zinc-900/60 overflow-hidden">
       
       <FloatingObjects id="testimonial" variant="both" />
@@ -160,7 +155,7 @@ export default function Testimonial() {
               key={index}
               onClick={() => handleSlideChange(index)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                activeIndex === index 
+                safeIdx === index 
                   ? 'w-6 bg-[#22d3ee]' 
                   : 'w-1.5 bg-zinc-800 hover:bg-zinc-700'
               }`}

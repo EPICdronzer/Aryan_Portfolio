@@ -60,6 +60,71 @@ function YouTubeCard({ url, title }) {
 
 // ── data ────────────────────────────────────────────────────────────────────
 const projects = [
+  // ── Content IP ──────────────────────────────────────────────────────────
+  {
+    title: 'Magica AI for Content Creation',
+    category: 'content-ip',
+    url: 'https://youtu.be/Zl6qP3ndPkk?si=m-ded9YT-Le8Ojcd',
+    desc: 'Original Content IP exploring AI video workflows and automated creator pipelines.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica AI for Marketing',
+    category: 'content-ip',
+    url: 'https://youtu.be/KOh9e5XZSD0?si=0a91KE4NjQO18YT2',
+    desc: 'High-converting video assets designed for digital marketing and scale.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica AI for Students',
+    category: 'content-ip',
+    url: 'https://youtu.be/eyDbHqLTZgo?si=RKvC4fs0oQVc7Kxo',
+    desc: 'Educational content IP breaking down complex concepts with engaging visual edits.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica AI for Fitness',
+    category: 'content-ip',
+    url: 'https://youtu.be/T_EW2Xn46H8?si=JDKLV5G7zXVt-1jl',
+    desc: 'High-energy fitness & lifestyle content IP crafted for max retention.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica for E-Commerce',
+    category: 'content-ip',
+    url: 'https://youtu.be/ngfMdLnszUc?si=nBO9zGjFpWZ3SYgU',
+    desc: 'Product showcase and e-commerce conversion video storytelling.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica for Sales',
+    category: 'content-ip',
+    url: 'https://youtu.be/pcn9WsHeFXk?si=5GuUMSmcCxjLvvSH',
+    desc: 'Sales enablement video asset engineered for b2b & client acquisitions.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica for Founders',
+    category: 'content-ip',
+    url: 'https://youtu.be/DZZ16n4R8mI?si=ikpqYrzUdJy_LWbc',
+    desc: 'Personal branding and founder journey storytelling.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica as your Legal Aid',
+    category: 'content-ip',
+    url: 'https://youtu.be/VevUQd1LZAE?si=JADwndGFnzPj_L-a',
+    desc: 'Legal assistant and information synthesis visual guide.',
+    tag: 'Content IP · Magica AI',
+  },
+  {
+    title: 'Magica as your Executive Assistant',
+    category: 'content-ip',
+    url: 'https://youtu.be/gtINYJq-l38?si=4nI3D-VlJY6m652C',
+    desc: 'Productivity and executive automation video showcase.',
+    tag: 'Content IP · Magica AI',
+  },
+
   // ── Informative & Tutorials ──────────────────────────────────────────────
   {
     title: 'Tutorial Short #1',
@@ -160,6 +225,7 @@ const projects = [
 
 const categories = [
   { id: 'all',        label: 'All Projects' },
+  { id: 'content-ip', label: 'Content IP' },
   { id: 'tutorials',  label: 'Informative & Tutorials' },
   { id: 'ai-visuals', label: 'AI Enhanced Visuals' },
   { id: 'reels',      label: 'Dynamic Social Reels' },

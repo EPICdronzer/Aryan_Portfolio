@@ -798,6 +798,26 @@ export default function Showcase() {
               {
                 url: 'https://youtu.be/T_EW2Xn46H8?si=JDKLV5G7zXVt-1jl',
                 title: 'Magica AI for Fitness'
+              },
+              {
+                url: 'https://youtu.be/ngfMdLnszUc?si=nBO9zGjFpWZ3SYgU',
+                title: 'Magica for E-Commerce'
+              },
+              {
+                url: 'https://youtu.be/pcn9WsHeFXk?si=5GuUMSmcCxjLvvSH',
+                title: 'Magica for Sales'
+              },
+              {
+                url: 'https://youtu.be/DZZ16n4R8mI?si=ikpqYrzUdJy_LWbc',
+                title: 'Magica for Founders'
+              },
+              {
+                url: 'https://youtu.be/VevUQd1LZAE?si=JADwndGFnzPj_L-a',
+                title: 'Magica as your Legal Aid'
+              },
+              {
+                url: 'https://youtu.be/gtINYJq-l38?si=4nI3D-VlJY6m652C',
+                title: 'Magica as your Executive Assistant'
               }
             ].map((v) => (
               <div key={v.url} className="w-full sm:w-[calc(50%-8px)] md:w-[calc(33.333%-10.67px)] lg:w-[calc(25%-12px)] shrink-0 snap-start aspect-square">
